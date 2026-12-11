@@ -2,6 +2,7 @@ import { getReportBySlug, getReportSlugs } from '@/lib/reports'
 import { MDXRemote } from 'next-mdx-remote/rsc'
 import remarkGfm from 'remark-gfm'
 import Link from 'next/link'
+import ReportCta from '@/components/ReportCta'
 
 interface Props {
   params: Promise<{ slug: string }>
@@ -81,6 +82,8 @@ export default async function ReportPage({ params }: Props) {
             }} 
           />
         </div>
+
+        <ReportCta slug={report.slug} />
       </div>
     </article>
   )
